@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="title">最近启动记录</view>
+  <block wx:if="{{logs.length}}">
+    <view class="log-item" wx:for="{{logs}}" wx:key="index">
+      {{item}}
+    </view>
+  </block>
+  <view wx:else class="empty">暂无记录</view>
+</view>

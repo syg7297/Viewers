@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/index/index", "pages/logs/logs"],
+  "window": {
+    "navigationBarTitleText": "待办小程序",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
