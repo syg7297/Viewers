@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card">
+    <text class="title">待办清单</text>
+    <text class="subtitle">今天：{{today}}</text>
+    <view class="input-row">
+      <input
+        class="todo-input"
+        placeholder="输入待办事项"
+        value="{{inputValue}}"
+        bindinput="onInputChange"
+        maxlength="80"
+      />
+      <button class="btn" bindtap="addTodo">新增</button>
+    </view>
+    <text class="meta">总数：{{totalCount}}，已完成：{{completedCount}}</text>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{todos.length === 0}}" class="empty">还没有待办，先新增一条吧。</view>
+    <view wx:else>
+      <view wx:for="{{todos}}" wx:key="id" class="todo-item">
+        <checkbox
+          checked="{{item.done}}"
+          data-id="{{item.id}}"
+          bindchange="toggleTodo"
+        />
+        <text class="todo-text {{item.done ? 'todo-done' : ''}}">{{item.title}}</text>
+        <button class="tiny-btn" size="mini" data-id="{{item.id}}" bindtap="removeTodo">删除</button>
+      </view>
+      <button class="btn clear-btn" bindtap="clearDone">清除已完成</button>
+    </view>
+  </view>
+
+  <button class="btn logs-btn" bindtap="goToLogs">查看启动日志</button>
+</view>
